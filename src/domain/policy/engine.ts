@@ -121,7 +121,8 @@ export async function circuitDocument(compiled: CompiledPolicy) {
       specCommit: "d8fb3de6f7bdd4a87652e03e2726aa209e400cb3",
       repositoryCommit: "527477ecb7cf68ee9e86d8292669d57fe1680572",
       subset: "NAND records only; combinational (nState = 0); no LATCH, no REF",
-      compatibility: "Decoder and evaluator pass every vector in assets/tap-02/vectors.json (sha256 1a02f5cf…203b). Not evaluated on chain. Not a claim of full TAP-02 conformance.",
+      compatibility: "Decoder and evaluator pass every vector in assets/tap-02/vectors.json (sha256 1a02f5cf…203b), and matched the deployed TapeOut evaluator on X Layer in a live read-only cross-check (scripts/xlayer-crosscheck.mjs). Not a claim of full TAP-02 conformance.",
+      tapeout: "tapeout(bytes netlist, uint32 nIn, uint32 nOut) on a TapeOut processor on X Layer (chain 196); this file itself is not on chain.",
       convention: "VERIDOCS dual-rail: input 2i = condition i known TRUE, input 2i+1 = known FALSE; (0,0) = UNKNOWN, (1,1) illegal. Output bit 0 = PASS, bit 1 = FAIL; (0,0) = UNRESOLVED.",
     },
     nIn: c.nIn,
@@ -137,6 +138,6 @@ export async function circuitDocument(compiled: CompiledPolicy) {
       { bit: 1, signal: c.outputs[1], meaning: "FAIL (policy not satisfied)" },
     ],
     expression: compiled.text,
-    notice: "Local educational circuit. It combines verification results computed by the VERIDOCS cryptographic engine; it performs no cryptographic verification itself. No blockchain.",
+    notice: "Local educational circuit. It combines verification results computed by the VERIDOCS cryptographic engine; it performs no cryptographic verification itself. It can be taped out to TapeOut on X Layer and evaluated on chain; on-chain results never change a verification state.",
   };
 }

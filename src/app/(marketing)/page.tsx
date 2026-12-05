@@ -42,7 +42,7 @@ const FAQ = [
   ["What does “Verified” mean here?", "That the credential is well-formed and unaltered, signed by a key in your trusted directory, in date and not known to be revoked. It never means the real-world claims are true."],
   ["Which parts are simulated?", "Signing, verification, trust decisions, revocation, PrivacyPass, policy circuits and reports all run for real in your browser. Only the clearly labelled “teaching scenarios” assign outcomes to illustrate each state, and all data is synthetic."],
   ["Is my data uploaded anywhere?", "No. Files are hashed locally and discarded. Preferences live in your browser's storage, and you can erase them in Settings."],
-  ["Does it use a blockchain or tokens?", "No. Policy circuits borrow ideas from the TapeOut TAP-02 draft but run entirely locally. There are no wallets, tokens, fees or chain calls."],
+  ["Does it use a blockchain?", "Yes, for policy circuits only. Policies compile to TapeOut TAP-02 NAND netlists that you can tape out to a processor on X Layer with your own wallet and evaluate with the on-chain evaluator. Credentials, documents and keys never go on chain; they stay in your browser."],
   ["Does it cost anything?", "No. There are no tiers, accounts or paid services."],
 ];
 

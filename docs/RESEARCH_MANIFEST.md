@@ -84,6 +84,16 @@ Retrieved: 2026-12-01. Each entry records the version and status **as observed o
 | MDN Popover API | `popover="manual"` + `showPopover()` renders in the top layer, so ancestors with `overflow` cannot clip it | Menu clipping fix without z-index |
 | MDN `StorageManager.estimate()` | Returns usage/quota estimates; values are approximate and browser-specific | Data Center storage figure (shown as an estimate) |
 
+## R10 — TapeOut on X Layer (retrieved 2026-12-05)
+
+| Source | Finding |
+| --- | --- |
+| OKX Build X page (X Layer TapeOut Accelerate) | Projects must use TapeOut circuits, contracts or on-chain data on X Layer and give the addresses; circuit projects submit the processor address and circuit id; own processor not required. Deadline 7 Dec 2026 23:59 UTC (provisional) |
+| TapeKit `kernel/src/config.js` | Factory address `0x1f09…0761` on X Layer (chain 196) |
+| X Layer RPCs `rpc.xlayer.tech`, `xlayerrpc.okx.com` | Chain id `0xc4`; CORS `*`; `eth_getLogs` limited to 100 blocks |
+| Mainnet reads (eth_call / receipts) | Selectors, fees and events recorded in docs/TAPEOUT_INTEGRATION.md §4; evaluator cross-check 56/56 |
+| `viem` 2.58.10 | MIT; includes `xLayer` chain; used for ABI, reads and wallet writes |
+
 ## Additional standards referenced (not fetched this phase; cited by number only)
 
 RFC 9162 (Certificate Transparency 2.0) §2.1 Merkle tree hash, inclusion proof and verification algorithm — implemented step for step for PrivacyPass and cross-checked against an independent node:crypto implementation (Phase 06); the IETF SD-JWT work and BBS signatures were considered as background only, and no conformance to either is claimed; RFC 8785 (JCS) — verified locally by test against its published example; RFC 7638 (JWK thumbprint); RFC 4648 (base64url); FIPS 180-4 (SHA-256) — verified by test vectors; FIPS 186 / SEC 1 (ECDSA P-256); RFC 2606 (`.example` reserved domains); WCAG 2.2.

@@ -15,7 +15,7 @@
 | AD-09 | Domain layer has no React/Next imports | Testability; enforced by lint rule in Phase 02 |
 | AD-10 | System font stacks, no `next/font/google` | Builds and runs without network |
 | AD-11 | Class-based dark mode with CSS variable tokens | Explicit user choice, persisted, no flash |
-| AD-12 | Policy circuits are TAP-02-*inspired*, evaluated locally; no chain | Constraint: no tokens/funds; TAP-02 is Draft |
+| AD-12 | Policy circuits are TAP-02 netlists (combinational NAND subset), evaluated locally and, optionally, taped out and evaluated on TapeOut on X Layer (2026-12-05) | Owner decision for the hackathon; chain code isolated in `src/domain/tapeout`, `src/services/tapeout.ts`, `src/client/wallet.ts`, `src/components/{wallet,policy/tapeout-panel}`; TAP-02 is Draft |
 | AD-13 | Self-hosted fonts via `@fontsource-variable` (supersedes the system-font part of AD-10) | Distinctive typography with no network dependency |
 | AD-14 | Route groups: `(marketing)` with site header/footer; `/app` with `AppShell` | Separate chrome, shared root layout and theme bootstrap |
 | AD-15 | Native `<dialog>.showModal()` for all modals | Built-in inert background, Escape and top layer; fewer dependencies |

@@ -3,7 +3,8 @@
  *   SCREENSHOTS=1 npx playwright test screenshots --project=desktop-chromium
  * Writes to artifacts/ui/{desktop,tablet,mobile,dark-mode,light-mode}/.
  */
-import { type Page, test } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { test } from "./fixtures";
 
 test.skip(!process.env.SCREENSHOTS, "set SCREENSHOTS=1 to capture");
 test.describe.configure({ mode: "parallel" });

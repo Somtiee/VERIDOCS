@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { gotoReady, seedDemo } from "./helpers";
 
 test("real dashboard shows totals computed from local records (not hard-coded)", async ({ page }) => {

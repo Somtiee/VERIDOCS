@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { ALL_ROUTES, ROUTES_REQUIRING_PREVIEW_LABEL, WIDTHS } from "./routes";
 
 // Width sweep runs once (desktop project) with explicit viewports.

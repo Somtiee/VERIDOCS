@@ -42,7 +42,7 @@ What is different in a static deployment:
 - `cleanUrls`;
 - the headers.
 
-Set `NEXT_PUBLIC_APP_ORIGIN` to the deployment URL in the project's environment variables. It is not a secret. No paid feature is used: no Edge Config, KV, analytics, image optimisation or serverless functions.
+Set `NEXT_PUBLIC_APP_ORIGIN` to the deployment URL in the project's environment variables, and optionally `NEXT_PUBLIC_TAPEOUT_PROCESSOR` to the TapeOut processor address on X Layer that the app should use by default. Neither is a secret. Both are baked in at build time: redeploy after changing them. No paid feature is used: no Edge Config, KV, analytics, image optimisation or serverless functions.
 
 **Other static hosts.** Serve `out/` with the same headers, clean URLs and `404.html` as the 404 page. `scripts/serve-static.mjs` is a dependency-free local reference implementation of exactly that behaviour.
 
@@ -84,7 +84,7 @@ QR codes printed by one deployment resolve only in a browser that holds the cred
 
 | Header | Value |
 | --- | --- |
-| Content-Security-Policy | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` (development adds `'unsafe-eval'` and `ws:` for HMR) |
+| Content-Security-Policy | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://rpc.xlayer.tech https://xlayerrpc.okx.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` (development adds `'unsafe-eval'` and `ws:` for HMR) |
 | Strict-Transport-Security | `max-age=63072000; includeSubDomains` (ignored by browsers over plain-HTTP localhost) |
 | X-Content-Type-Options | `nosniff` |
 | Referrer-Policy | `no-referrer` |
@@ -109,7 +109,7 @@ Next.js streams the React Server Component payload as inline `<script>` tags. Th
 - the only `dangerouslySetInnerHTML` is the static theme bootstrap;
 - React escapes all rendered values;
 - untrusted inputs are schema-validated and size-limited before they are read;
-- `connect-src 'self'` blocks `fetch`/XHR exfiltration to other origins;
+- `connect-src` allows only `'self'` and the two official X Layer RPCs (for TapeOut reads), blocking `fetch`/XHR exfiltration elsewhere;
 - private keys are non-extractable.
 
 See THREAT_MODEL T-12.
@@ -119,6 +119,7 @@ See THREAT_MODEL T-12.
 - [ ] `npm run validate` green; `npm audit` reports 0 vulnerabilities.
 - [ ] `npm run test:e2e` green against the server build, plus the static-export run above.
 - [ ] `NEXT_PUBLIC_APP_ORIGIN` set to the deployment URL.
+- [ ] `NEXT_PUBLIC_TAPEOUT_PROCESSOR` set to the processor that holds the taped-out policy circuits (optional; users can choose one in the app).
 - [ ] Response headers checked on the deployed URL (`curl -sI https://…/`).
 - [ ] The secret scan in docs/TEST_EVIDENCE.md re-run on the exact commit.
 - [ ] The LICENSE holder and choice confirmed by the project owner.

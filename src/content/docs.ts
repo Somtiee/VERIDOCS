@@ -193,7 +193,7 @@ export const DOCS: DocArticle[] = [
     blocks: [
       { t: "p", text: "The pipeline is parser → normalise → compiler → tap02.load validation → simulate / truth table → evidence → explain → report. Circuits are NAND-only, with no state (nState = 0), and outputs last." },
       { t: "p", text: "Each condition is a dual-rail pair so UNKNOWN propagates by Kleene logic; complement laws are never applied during normalisation. The circuit's result is cross-checked against a direct evaluation." },
-      { t: "callout", tone: "info", text: "Compatibility: TAP-02 netlist (Draft), combinational NAND subset; the decoder passes the official vectors at commit 527477ec. Full TAP-02 conformance is not claimed, and nothing touches a blockchain." },
+      { t: "callout", tone: "info", text: "Compatibility: TAP-02 netlist (Draft), combinational NAND subset; the decoder passes the official vectors at commit 527477ec. Full TAP-02 conformance is not claimed. With a wallet connected, a policy circuit can be taped out to a TapeOut processor on X Layer and evaluated with the on-chain evaluator; credential data never goes on chain." },
       { t: "table", head: ["Limit", "Value"], rows: [["Policy JSON", "256 KB"], ["Nodes", "128"], ["Distinct conditions", "12"], ["Fan-in / depth", "16 / 24"], ["NAND gates", "20,000"]] },
     ],
   },
@@ -243,7 +243,7 @@ export const DOCS: DocArticle[] = [
     summary: "What is deliberately out of scope or not built yet.",
     blocks: [
       { t: "list", items: ["Synthetic data only; not for real credentials or identities.", "No server, sync, accounts or cross-device sharing; QR references resolve only where the package is held.", "Signing works only in the browser that holds the issuer's non-extractable key; keys cannot be exported or backed up.", "Revocation is not synchronised: a verifier on another device learns of a revocation only from a newer package or a signed status list it is given. There is no central revocation service.", "Trust decisions, wallet, activity, saved policies and holder keys exist only in the browser where they were made.", "No background notifications.", "Replay detection is per browser.", "Organisations are not a security boundary.", "Restoring a backup does not restore “trusted” decisions unless you say it is your own backup (backups are not signed).", "Performance figures are lab measurements, not field data.", "Accessibility has automated checks (axe, keyboard tests); a manual screen-reader audit is still pending.", "Not independently audited or certified."] },
-      { t: "callout", tone: "future", text: "Not implemented: conformance to W3C Data Integrity, VC-JOSE-COSE, SD-JWT or Bitstring Status List; online status distribution; hardware-backed keys. Blockchain features, tokens and on-chain operations are permanently out of scope." },
+      { t: "callout", tone: "future", text: "Not implemented: conformance to W3C Data Integrity, VC-JOSE-COSE, SD-JWT or Bitstring Status List; online status distribution; hardware-backed keys. On chain: only TapeOut policy circuits on X Layer, signed by your own wallet. No credential data, tokens of our own, custody, trading or other chains." },
     ],
   },
 ];

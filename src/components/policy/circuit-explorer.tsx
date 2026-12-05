@@ -23,6 +23,7 @@ import { checkPolicy, circuitFilename, evidenceFromVerification, listPolicyChoic
 import { buildPolicyJsonReport, policyReportFilename, renderPolicyPdf } from "@/services/policy-report";
 import { recordVerification, verifyPackage } from "@/services/verify";
 import { MAX_DRAWN_GATES } from "./nand-graph";
+import { TapeoutPanel } from "./tapeout-panel";
 import { CircuitFacts, CircuitHonestyNote, EvidenceTable, ExplanationList, ExpressionBlock, outcomeSummary, PolicyOutcomeBadge, TriPicker, TruthTable } from "./policy-shared";
 
 const NandGraph = dynamic(() => import("./nand-graph"), {
@@ -294,6 +295,8 @@ export function CircuitExplorer() {
               <CircuitHonestyNote />
             </section>
           </div>
+
+          <TapeoutPanel circuit={c} inputsPacked={evaluation.simulation.inputsPacked} localOutcome={evaluation.outcome} fromCredential={source === "credential" && engine !== null} />
 
           <section aria-labelledby="ex-circuit-title" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

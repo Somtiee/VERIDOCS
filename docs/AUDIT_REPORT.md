@@ -1,5 +1,7 @@
 # Pre-release audit report
 
+> Note: this audit predates the TapeOut on X Layer integration (same day, later). For the chain features see docs/TAPEOUT_INTEGRATION.md.
+
 **Date:** 2026-12-05. **Scope:** the whole repository before a public educational demo. **Auditor:** the development assistant (Claude), working from the code and running the tests. This is **not an independent or third-party audit, and it is not a security certification**. No certification of any kind is claimed.
 
 Method: every requirement in docs/TRACEABILITY_MATRIX.md was checked again independently. Claims in earlier phase reports were not taken on trust. Each feature was re-exercised by unit tests, by Playwright in four browser projects and by manual walkthroughs in the browser. The code was read for the security review. Defects were fixed and the relevant checks were run again. Command output is in docs/TEST_EVIDENCE.md ("Pre-release audit" section).

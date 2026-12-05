@@ -82,7 +82,17 @@ What *does* work anywhere: verifying a **signed package file** (with its PDF) or
 - Performance figures are **lab** measurements on one machine (Lighthouse / Playwright), not field data.
 - **E2E stability.** On the 4-core development machine, the Firefox and WebKit suites time out intermittently under parallel load. Every such failure passed on re-run. Playwright's Windows WebKit build measured 25–200× slower than Chromium at IndexedDB and Web Crypto. See docs/TEST_EVIDENCE.md.
 
+## TapeOut on X Layer
+
+- Taping out and creating a processor cost real OKB/BEM, paid by the user's wallet after an in-app confirmation. Tapeout is permanent and the netlist is public.
+- The on-chain evaluator cross-check (56/56 identical) samples real circuits; it is not the full TAP-02 conformance procedure.
+- The TapeOut factory reports `isSealed() = false`; behaviour could change. Results record the block number.
+- `eval` sends a policy's input bits to the public X Layer RPC operator (read-only `eth_call`).
+- Chain results are evidence about the policy circuit only. They never verify a credential or alter its verification state.
+- E2E tests use a mock wallet and a stubbed RPC: real signing is not covered by automated tests.
+- The `/app` section requires a browser wallet on X Layer; visitors without one can still use `/verify`, `/docs` and the landing page.
+
 ## Not implemented (out of scope)
 
-- Blockchain, wallets holding funds, tokens, NFTs, fees or any on-chain operation (permanently out of scope).
+- Any chain other than X Layer, any contract other than TapeOut, swaps, trading, bridging, custody of funds, and putting credential or personal data on chain.
 - Server-side issuance, hosted status endpoints, central or cross-device revocation, multi-device sync, real identity proofing.

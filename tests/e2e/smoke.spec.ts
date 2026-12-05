@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { gotoReady } from "./helpers";
 
 test("home renders the headline, all seven states and no fabricated social proof", async ({ page }) => {

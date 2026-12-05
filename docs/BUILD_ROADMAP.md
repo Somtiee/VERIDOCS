@@ -31,5 +31,6 @@ Each phase = one prompt. A phase ends with `npm run validate` + `npm run test:e2
 | `@axe-core/playwright` 4.14 (`axe-core`) | MPL-2.0 | P02 (pulled forward from P10) | Accessibility checks | Installed (dev) |
 | `qrcode-generator` 2.0.4 | MIT | P03 | QR encoding (vector modules in PDF and SVG) | Installed |
 | `jsqr` 1.4.0 | Apache-2.0 (verified in installed package) | 06B | QR decode fallback, lazy-loaded | Added |
+| `viem` 2.58.10 | MIT | TapeOut | X Layer reads (`eth_call`), ABI encoding, EIP-1193 wallet writes; ships the `xLayer` chain definition. Free, no API key | Added |
 
 Any new dependency must be free, OSS-licensed, offline-capable, and recorded here and in RESEARCH_MANIFEST.

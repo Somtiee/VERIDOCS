@@ -2,11 +2,11 @@
 
 **Trust the proof, not just the document.**
 
-An educational, local-first platform for issuing and verifying digital credentials with standard in-browser cryptography. All institutions, people and credentials are synthetic. No accounts, payments, blockchain or external services.
+An educational, local-first platform for issuing and verifying digital credentials with standard in-browser cryptography. All institutions, people and credentials are synthetic. Policy circuits are taped out and evaluated on **TapeOut on X Layer** (chain 196) with the user's own browser wallet; credentials and personal data never go on chain. See [docs/TAPEOUT_INTEGRATION.md](docs/TAPEOUT_INTEGRATION.md).
 
-> Status: **pre-release audit complete (2026-12-05): GO for a public educational demo** with documented limitations. See [docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md).
+> Status: **pre-release audit complete (2026-12-05)**, then **TapeOut on X Layer integrated (2026-12-05)** for the X Layer TapeOut Accelerate hackathon. The `/app` section requires a browser wallet (OKX Wallet, MetaMask, …) connected to X Layer; the landing page, `/verify` and `/docs` do not. See [docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md) and [docs/TAPEOUT_INTEGRATION.md](docs/TAPEOUT_INTEGRATION.md).
 >
-> Everything runs in one browser profile on one device. There is no server, sync, or central or cross-device revocation: see "Device-local data" in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). The audit is not independent, and there is no security certification. A manual accessibility audit is still pending.
+> Credentials, keys and trust decisions stay in one browser profile on one device. There is no server, sync, or central or cross-device revocation: see "Device-local data" in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). The audit is not independent, and there is no security certification. A manual accessibility audit is still pending.
 
 ## Quick start
 
@@ -22,7 +22,7 @@ npm run build:static # static export to out/ for file-only hosting (see docs/DEP
 
 Nothing deploys automatically. To present it, follow [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
 
-No accounts or API keys are needed. The only optional variable is the public `NEXT_PUBLIC_APP_ORIGIN` used in QR codes (see `.env.example`). The in-app docs live at `/docs`, and a guided walkthrough at `/demo`.
+No accounts, API keys or secrets are needed. Two optional public variables (see `.env.example`): `NEXT_PUBLIC_APP_ORIGIN` (origin used in QR codes) and `NEXT_PUBLIC_TAPEOUT_PROCESSOR` (default TapeOut processor address on X Layer). The in-app docs live at `/docs`, and a guided walkthrough at `/demo`.
 
 ## Documentation
 

@@ -8,6 +8,7 @@ import { ThemeSelect } from "@/components/theme-toggle";
 import { Dialog } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icons";
 import { CommandPalette } from "./command-palette";
+import { WalletChip } from "@/components/wallet/wallet";
 import { NotificationBell } from "./notification-bell";
 import { OrgSwitcher } from "./org-switcher";
 import { ALL_APP_ITEMS, APP_NAV, BOTTOM_NAV, breadcrumbs, isActive } from "./nav";
@@ -180,6 +181,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 <Icon.Search className="size-5" />
               </button>
+              <WalletChip />
               <NotificationBell />
               <ThemeSelect className="shrink-0" />
             </div>

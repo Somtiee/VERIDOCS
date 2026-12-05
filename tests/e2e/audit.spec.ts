@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { gotoReady, seedDemo } from "./helpers";
 
 /** Regression tests for defects found in the pre-release audit (docs/AUDIT_REPORT.md). */

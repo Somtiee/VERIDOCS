@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test, XLAYER_RPC } from "./fixtures";
 import { gotoReady, seedDemo } from "./helpers";
 
 
@@ -131,15 +131,21 @@ test("settings: theme radios and erase confirmation", async ({ page }) => {
   expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("veridocs-")))).toEqual([]);
 });
 
-test("no request leaves the origin while browsing", async ({ page, baseURL }) => {
+test("no request leaves the origin while browsing, except JSON-RPC reads to the official X Layer RPC", async ({ page, baseURL }) => {
   test.setTimeout(90_000);
   const external: string[] = [];
+  const rpcBodies: string[] = [];
   page.on("request", (r) => {
-    if (!r.url().startsWith(baseURL!) && !r.url().startsWith("data:") && !r.url().startsWith("blob:")) external.push(r.url());
+    const u = r.url();
+    if (u.startsWith(baseURL ?? "") || u.startsWith("data:") || u.startsWith("blob:")) return;
+    if (XLAYER_RPC.test(u)) rpcBodies.push(r.postData() ?? "");
+    else external.push(u);
   });
   for (const p of ["/", "/app", "/app/policies/academic-qualification", "/app/circuits", "/app/verify"]) {
     await page.goto(p);
     await page.waitForLoadState("networkidle");
   }
   expect(external).toEqual([]);
+  // RPC traffic (only when a processor is configured) is read-only: no transaction submission.
+  for (const b of rpcBodies) expect(b).not.toMatch(/eth_sendRawTransaction|eth_sendTransaction/);
 });

@@ -1,0 +1,82 @@
+{
+ "format": "veridocs-xlayer-recording/1",
+ "note": "Recorded with read-only eth_call from X Layer mainnet; test data only.",
+ "chainId": 196,
+ "rpc": "https://rpc.xlayer.tech",
+ "block": "77714033",
+ "recordedAt": "2026-12-05T15:04:38.995Z",
+ "processor": "0x7761cE17a2e75C6910f1D5a77E6F66CD9Ca1274a",
+ "processorName": "TRACE Growth Processor",
+ "circuitId": "1",
+ "nIn": 4,
+ "nOut": 2,
+ "nState": 0,
+ "gateCount": 8,
+ "netlist": "0x0000000400000400000003000005000000060000070000000700000700000002000008000000020000090000000a00000a0000000b00000b",
+ "eval": [
+  {
+   "inputs": "0x00",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x01",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x02",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x03",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x04",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x05",
+   "outputs": "0x01"
+  },
+  {
+   "inputs": "0x06",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x07",
+   "outputs": "0x01"
+  },
+  {
+   "inputs": "0x08",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x09",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x0a",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x0b",
+   "outputs": "0x03"
+  },
+  {
+   "inputs": "0x0c",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x0d",
+   "outputs": "0x01"
+  },
+  {
+   "inputs": "0x0e",
+   "outputs": "0x00"
+  },
+  {
+   "inputs": "0x0f",
+   "outputs": "0x03"
+  }
+ ]
+}

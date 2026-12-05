@@ -6,14 +6,14 @@ VERIDOCS is an educational credential issuance and verification platform. Taglin
 
 ## Hard constraints (never violate)
 
-1. **Zero spending.** No paid APIs, paid tiers (e.g. React Flow Pro), or services requiring a card.
+1. **Zero spending by the project.** No paid APIs, paid tiers (e.g. React Flow Pro), or services requiring a card. On-chain costs (OKB gas, tapeout fee, transistor price, processor fee in BEM) are paid only by the user's wallet for actions they confirm; the app always shows the cost first.
 2. **Synthetic data only.** Fictional institutions on `.example` domains, labelled "(fictional)"/"(synthetic)". Every credential has `synthetic: true`. Never add fields for, prompt for, or accept real identity documents or government identifiers.
-3. **No blockchain, wallets, tokens or funds.** TAP-02 on-chain features (tapeout, fees, NFTs, RPC) are permanently out of scope. "Wallet" = local credential store.
-4. **Local-first.** All core functionality works offline on localhost. No mandatory external accounts. No runtime CDN scripts or network fonts. User data never leaves the device.
+3. **Blockchain scope = TapeOut on X Layer only** (owner decision 2026-12-05, for the X Layer TapeOut Accelerate hackathon). Allowed: read TapeOut processors/circuits on X Layer mainnet (chain 196) via the official public RPCs, `eval` via eth_call, and — signed only by the user's own injected wallet (EIP-1193) after an explicit in-app confirmation — mint processor transistors, `tapeout` policy netlists and create a processor. Never: hold, generate or request chain keys or seed phrases; custody funds; swap/trade/bridge; put credential data, personal data or credential-derived values on chain in a transaction; add any other chain, token or contract. All chain code lives in `src/domain/tapeout`, `src/services/tapeout.ts`, `src/client/wallet.ts` and `src/components/{wallet,policy/tapeout-panel}`. "Wallet" in the credential sense remains the local credential store.
+4. **Local-first data.** Credentials, documents, issuer keys and trust decisions stay in the browser. The `/app` section requires a connected wallet on X Layer (public pages, `/verify` and `/docs` do not). The only remote origins allowed are the two official X Layer RPCs (`connect-src`, asserted in `src/lib/deploy-config.test.ts`). No runtime CDN scripts or network fonts. On-chain evaluation sends only a policy's input bits and must be disclosed in the UI.
 5. **No fabrication.** Never fake integrations, verification results, test results, or standards conformance. Do not claim conformance to W3C Data Integrity, VC-JOSE-COSE, SD-JWT, Bitstring Status List or TAP-02 without passing their official test suites.
 6. **Standard cryptography only** via native Web Crypto (ECDSA P-256, SHA-256), RFC 8785 JCS, RFC 7638 thumbprints. Never invent algorithms or hand-roll primitives. Never use SHA-1 or HMAC for issuer proofs.
 7. **Honest assurance.** A valid hash is never presented as proof of authenticity. Keep integrity, authenticity, trust, validity and policy compliance separate (docs/THREAT_MODEL.md §2).
-8. **Exactly seven verification states:** VERIFIED, INVALID, UNKNOWN, EXPIRED, REVOKED, UNTRUSTED_ISSUER, INDETERMINATE — resolved only by `resolveOverallState` in `src/domain/verification/status.ts`. Policy compliance is reported separately and never alters the state.
+8. **Exactly seven verification states:** VERIFIED, INVALID, UNKNOWN, EXPIRED, REVOKED, UNTRUSTED_ISSUER, INDETERMINATE — resolved only by `resolveOverallState` in `src/domain/verification/status.ts`. Policy compliance — local or evaluated on X Layer — is reported separately and never alters the state.
 9. **Responsive + accessible:** WCAG 2.2 AA, ≥ 320 px without horizontal overflow, light and dark mode, states shown by icon + text + colour.
 
 ## Engineering rules
@@ -65,6 +65,14 @@ Every phase must preserve the VERIDOCS design system (docs/DESIGN_SYSTEM.md, doc
 - Never call it zero-knowledge or unlinkable. Always show the correlation and holder-identity limits (`SD_LIMITATIONS`).
 - Presentations must never carry undisclosed values or salts. Holder salts stay in the `commitments` store. Log attribute names, never values.
 - Missing or stale revocation evidence is `unavailable` (INDETERMINATE), never a pass. Required-attribute policy never alters the state.
+
+## TapeOut / X Layer rules (from the 2026-12-05 integration)
+
+- Addresses, selectors and fees in `src/domain/tapeout/contracts.ts` must be verified on chain (read-only) before change; record evidence in docs/TAPEOUT_INTEGRATION.md.
+- Every write is simulated (`simulateContract`) first, then confirmed in an in-app dialog stating the call, cost and permanence, then signed in the user's wallet. Approvals are for the exact amount, never unlimited.
+- Never submit a netlist that fails `tap02.load`. Re-read the stored netlist after tapeout and compare bytes.
+- Chain results are labelled "On-chain · X Layer" with processor, circuit id and block; they are evidence about the policy circuit only.
+- E2E never touches the live chain: `tests/e2e/fixtures.ts` injects a mock wallet and stubs the RPC. Live checks: `scripts/xlayer-crosscheck.mjs`.
 
 ## PolicyEngine rules (from Phase 07)
 

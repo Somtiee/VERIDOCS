@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { gotoReady } from "./helpers";
 
 /** Chromium-only (desktop-chromium project): fake camera device, auto-granted permission. */

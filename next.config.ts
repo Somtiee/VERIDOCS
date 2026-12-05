@@ -21,13 +21,21 @@ const strict = process.env.VERIDOCS_CSP_STRICT === "1";
  */
 const staticExport = process.env.VERIDOCS_STATIC === "1";
 
+/**
+ * The only remote origins the app may contact: the official X Layer public RPC endpoints
+ * (TapeOut reads and eth_call evaluation). Must equal XLAYER_RPC_URLS in
+ * src/domain/tapeout/contracts.ts (asserted in src/lib/deploy-config.test.ts).
+ * Wallet transactions go through the wallet extension, not through the page.
+ */
+export const XLAYER_RPC_ORIGINS = ["https://rpc.xlayer.tech", "https://xlayerrpc.okx.com"];
+
 export const csp = [
   "default-src 'self'",
   `script-src 'self'${strict ? "" : " 'unsafe-inline'"}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' ${XLAYER_RPC_ORIGINS.join(" ")}${isDev ? " ws: wss:" : ""}`,
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",

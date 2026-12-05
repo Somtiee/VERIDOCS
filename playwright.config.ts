@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.E2E_PORT ?? 3217);
 /** Functional suites that run in every engine; the width/axe sweep runs once in Chromium. */
-const CROSS_BROWSER = /(smoke|navigation|features|issuance|verification-ux|privacy-pass|policy-engine|journey|qr-scan|guided-demo|audit)\.spec\.ts/;
+const CROSS_BROWSER = /(smoke|navigation|features|issuance|verification-ux|privacy-pass|policy-engine|journey|qr-scan|guided-demo|audit|wallet)\.spec\.ts/;
 
 export default defineConfig({
   testDir: "./tests/e2e",

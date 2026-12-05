@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { type BrowserContextOptions, expect, type Page, test } from "@playwright/test";
+import { type BrowserContextOptions, type Page } from "@playwright/test";
+import { expect, installWalletMock, test } from "./fixtures";
 import { gotoReady, seedDemo } from "./helpers";
 
 /** Holder flow on /app/privacy-pass: degree → sign commitment → institution + qualification → create. */
@@ -52,6 +53,7 @@ test("PrivacyPass end-to-end: two attributes disclosed, verified independently i
   const use = test.info().project.use;
   const opts: BrowserContextOptions = { baseURL: use.baseURL, viewport: use.viewport, userAgent: use.userAgent, deviceScaleFactor: use.deviceScaleFactor, hasTouch: use.hasTouch, ...(use.isMobile ? { isMobile: true } : {}) };
   const ctx = await browser.newContext(opts);
+  await installWalletMock(ctx);
   const v = await ctx.newPage();
   try {
     await gotoReady(v, "/app/issuers");

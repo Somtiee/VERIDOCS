@@ -32,5 +32,8 @@ Status after the pre-release audit (2026-12-05; per-requirement PASS/FAIL/BLOCKE
 | Deployment | Static export for file-only hosts (Vercel-compatible, not deployed) | Real | `npm run build:static` → `out/` |
 | Accessibility | Automated axe (light/dark) + 12-width sweep | Real | `tests/e2e/routes.spec.ts` |
 | Accessibility | Manual screen-reader / forced-colors audit | **Pending (not performed)** | docs/ACCESSIBILITY.md |
-| — | Blockchain, tokens, NFTs, fees, wallets holding funds | Out of scope | — |
+| TapeOut | Wallet connection (EIP-6963), X Layer gate for `/app` | Real | `/app` |
+| TapeOut | Tape out policy circuits, mint transistors, create a processor (user-signed) | Real (on chain, user's wallet) | `/app/circuits` |
+| TapeOut | Evaluate a policy circuit on X Layer (`eval`) and compare with local result | Real (live read) | `/app/circuits` |
+| — | Other chains, swaps, custody, credential data on chain | Out of scope | — |
 | — | Server sync, hosted status endpoints, background push | Not implemented | docs/KNOWN_LIMITATIONS.md |

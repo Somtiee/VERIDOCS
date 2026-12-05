@@ -8,10 +8,10 @@ export function generateStaticParams() {
   return POLICY_TEMPLATES.map((p) => ({ id: p.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/app/policies/[id]">): Promise<Metadata> {
-  const { id } = await params;
-  return { title: templateById(id)?.name ?? "Policy" };
-}
+// Static metadata: the wallet gate renders no page content on the server, so a params read in
+// generateMetadata would be the route's only URL data and block prerendering (Partial
+// Prefetching). The page heading still shows the template name.
+export const metadata: Metadata = { title: "Policy template" };
 
 export default async function PolicyTemplatePage({ params }: PageProps<"/app/policies/[id]">) {
   const { id } = await params;

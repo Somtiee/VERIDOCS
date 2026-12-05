@@ -12,7 +12,7 @@ VERIDOCS is an **educational** platform that demonstrates how digital credential
 1. Zero spending; no paid APIs; no paid tiers of any library.
 2. Synthetic credentials and fictional institutions only (`.example` domains, "(fictional)" / "(synthetic)" labels, `synthetic: true` in every credential).
 3. Never request, accept prompts for, or store real identity documents or government identifiers.
-4. No blockchain, wallet transactions, tokens or real funds. "Credential wallet" means a local store of credentials, not a crypto wallet.
+4. Blockchain scope is TapeOut on X Layer only (owner decision 2026-12-05, docs/TAPEOUT_INTEGRATION.md): policy circuits are taped out and evaluated on X Layer, signed only by the user's own wallet after an in-app confirmation. No credential or personal data goes on chain; no swaps, custody or other chains. "Credential wallet" still means the local store of credentials; the `/app` section requires a connected browser wallet on X Layer.
 5. No mandatory external accounts; all core functionality works offline on localhost.
 6. No fabricated integrations or verification evidence; every displayed result is computed locally from inputs the user can inspect.
 7. Responsive (≥ 320 px), light and dark modes, WCAG 2.2 AA.

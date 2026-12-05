@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { expect, type Page, test } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, installWalletMock, test } from "./fixtures";
 import { gotoReady, seedDemo } from "./helpers";
 
 /** Each test gets a fresh browser context, i.e. an empty IndexedDB. */
@@ -91,6 +92,7 @@ test("a fresh browser sees UNKNOWN for a valid package, and cannot resolve its Q
   await createTrustedIssuer(page);
   const { text, ref } = await issueDegree(page);
   const other = await browser.newContext();
+  await installWalletMock(other); // a fresh browser with a wallet, but none of the first browser's data
   const p2 = await other.newPage();
   const report = await verifyUpload(p2, text);
   await expect(report.locator('[data-state="UNKNOWN"]')).toBeVisible();

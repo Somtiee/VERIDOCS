@@ -8,6 +8,14 @@ How to present VERIDOCS as a public educational demo: in about 5 minutes on the 
 - Use a **fresh browser profile** (or **Settings → Delete all local data**) so the audience sees empty states first.
 - Say this out loud once: *"Every institution and person here is fictional. 'Verified' means a signature checks out against a key I chose to trust. It is not a statement that anything in the real world is true."*
 
+## Hackathon path: TapeOut on X Layer (about 3 minutes)
+
+1. Open `/app`: the wallet gate asks you to connect. Connect OKX Wallet or MetaMask; approve the switch to X Layer.
+2. Open **Policies**, pick a template, and open it in the **Circuit explorer**.
+3. In **TapeOut on X Layer**, show the processor, the costs read live from the chain and whether the circuit is already taped out. If not, get transistors and tape out (your wallet confirms each step).
+4. Press **Evaluate on X Layer**: point out the on-chain outcome, the match with the local evaluator, the block number and the OKLink links.
+5. Say: the chain checks the *policy logic*; it never sees or verifies the credential.
+
 ## 5-minute path: the guided demo (`/demo`)
 
 **Start the guided demo** runs 11 steps on the real engines, in an isolated demo workspace that **Settings → Reset guided demo** clears.
@@ -53,7 +61,7 @@ How to present VERIDOCS as a public educational demo: in about 5 minutes on the 
 | "Is this zero-knowledge?" | No. It is salted Merkle selective disclosure. Disclosed values are seen in full, and presentations are linkable. |
 | "Does holder binding prove who I am?" | No. It shows control of a key the issuer bound, not legal identity. |
 | "Is it certified / audited / standards-conformant?" | No. It is educational software. No independent audit or certification, and no conformance claim to W3C VC Data Integrity, SD-JWT or Bitstring Status List. |
-| "Is there a blockchain or a token?" | No, and there never will be: it is out of scope by design. |
+| "Is there a blockchain or a token?" | Only for policy circuits: they are taped out to TapeOut on X Layer and can be evaluated there. Credentials and personal data never go on chain, and VERIDOCS has no token. |
 
 ## Device-local caveat
 

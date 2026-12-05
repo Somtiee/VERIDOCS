@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { expect, type Page, test } from "@playwright/test";
+import { type Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { gotoReady, seedDemo } from "./helpers";
 
 /** Picks a what-if value and confirms the radio took it (guards against a click landing during a layout shift). */
