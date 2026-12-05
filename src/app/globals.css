@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark">. See docs/DESIGN_SYSTEM.md. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   TOKENS — mirror src/design/tokens.ts. Components consume these
+   through Tailwind (bg-surface, text-brand-text, shadow-md, …).
+   ============================================================ */
+:root {
+  color-scheme: light;
+  /* Surfaces */
+  --bg: #f6f4ee; /* Ivory */
+  --surface: #fdfcf9;
+  --surface-raised: #ffffff;
+  --surface-muted: #efebe1;
+  --surface-sunken: #e9e4d8;
+  --border: #ddd7c9;
+  --border-strong: #c2baa7;
+  /* Ink */
+  --fg: #10263a; /* Midnight navy */
+  --fg-muted: #4a5a6a;
+  --fg-subtle: #56626e; /* ≥ 4.8:1 on surface-muted */
+  /* Brand */
+  --brand: #087f73; /* Trust teal: fills (white text 4.9:1) */
+  --brand-hover: #066b61;
+  --brand-fg: #ffffff;
+  --brand-text: #066b61; /* teal for small text on ivory (5.8:1) */
+  --brand-soft: #dcefeb;
+  --gold: #b89a5e; /* Muted gold: decorative only in light mode */
+  --gold-text: #75602f;
+  --gold-soft: #f2e9d5;
+  --band: #10263a;
+  --band-fg: #f6f4ee;
+  --band-muted: #b8c4cf;
+  --focus: #087f73;
+  --overlay: rgb(10 20 31 / 0.52);
+  /* Logo */
+  --logo-doc: #10263a;
+  --logo-fold: #3a5268;
+  --logo-check: #087f73;
+  /* Elevation */
+  --shadow-xs: 0 1px 0 rgb(16 38 58 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(16 38 58 / 0.06), 0 1px 1px rgb(16 38 58 / 0.04);
+  --shadow-md: 0 1px 2px rgb(16 38 58 / 0.05), 0 8px 24px -12px rgb(16 38 58 / 0.2);
+  --shadow-lg: 0 2px 4px rgb(16 38 58 / 0.05), 0 24px 48px -20px rgb(16 38 58 / 0.32);
+  /* Verification states — always paired with glyph + label */
+  --state-verified: #0f6e43;
+  --state-invalid: #b42318;
+  --state-unknown: #475467;
+  --state-expired: #93500d;
+  --state-revoked: #9e1a47;
+  --state-untrusted: #b54708;
+  --state-indeterminate: #5b3fa8;
+  /* Charts (sequential teal + neutral) */
+  --chart-1: #087f73;
+  --chart-2: #5fa89e;
+  --chart-3: #b89a5e;
+  --chart-grid: #e3ddd0;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #121820; /* Dark surface */
+  --surface: #171f29;
+  --surface-raised: #1c2531;
+  --surface-muted: #212b38;
+  --surface-sunken: #0e131a;
+  --border: #2b3644;
+  --border-strong: #3d4b5c;
+  --fg: #ece8de;
+  --fg-muted: #a7b1bc;
+  --fg-subtle: #8b96a2;
+  --brand: #2bb3a3;
+  --brand-hover: #4cc7b7;
+  --brand-fg: #08171a;
+  --brand-text: #52cbbb;
+  --brand-soft: #123a38;
+  --gold: #d2b77d;
+  --gold-text: #d8bf88;
+  --gold-soft: #33301f;
+  --band: #0b1016;
+  --band-fg: #ece8de;
+  --band-muted: #a7b1bc;
+  --focus: #52cbbb;
+  --overlay: rgb(3 6 10 / 0.66);
+  --logo-doc: #ece8de;
+  --logo-fold: #b8b2a4;
+  --logo-check: #2bb3a3;
+  --shadow-xs: 0 1px 0 rgb(0 0 0 / 0.2);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -14px rgb(0 0 0 / 0.65);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 56px -22px rgb(0 0 0 / 0.8);
+  --state-verified: #5fd39a;
+  --state-invalid: #ff8a80;
+  --state-unknown: #c3ccd6;
+  --state-expired: #f5b955;
+  --state-revoked: #ff7aa8;
+  --state-untrusted: #ffa264;
+  --state-indeterminate: #b9a6ff;
+  --chart-1: #2bb3a3;
+  --chart-2: #2f6f69;
+  --chart-3: #d2b77d;
+  --chart-grid: #263140;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-gold-soft: var(--gold-soft);
+  --color-band: var(--band);
+  --color-band-fg: var(--band-fg);
+  --color-band-muted: var(--band-muted);
+  --color-focus: var(--focus);
+  --color-overlay: var(--overlay);
+  --color-state-verified: var(--state-verified);
+  --color-state-invalid: var(--state-invalid);
+  --color-state-unknown: var(--state-unknown);
+  --color-state-expired: var(--state-expired);
+  --color-state-revoked: var(--state-revoked);
+  --color-state-untrusted: var(--state-untrusted);
+  --color-state-indeterminate: var(--state-indeterminate);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-grid: var(--chart-grid);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-card: var(--shadow-md);
+
+  /* Radius system: restrained, not pill-everything */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  /* Two families. Self-hosted (OFL-1.1). Digests use the platform monospace. */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+
+  /* Motion system */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-rise: rise 420ms var(--ease-out) both;
+  --animate-fade: fade 220ms var(--ease-out) both;
+  --animate-pop: pop 260ms var(--ease-out) both;
+  --animate-sheet: sheet 320ms var(--ease-out) both;
+  --animate-drawer-left: drawer-left 300ms var(--ease-out) both;
+  --animate-drawer-right: drawer-right 300ms var(--ease-out) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes sheet {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes drawer-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+@keyframes drawer-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes flow-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* In the base layer so component utilities (focus-within rings) can override it. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* Prevent iOS zoom on focus: inputs are at least 16px on small screens. */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+::selection {
+  background: var(--brand-soft);
+}
+
+dialog::backdrop {
+  background: var(--overlay);
+}
+dialog[open]::backdrop {
+  animation: fade 200ms ease-out both;
+}
+
+/* ---------- Typography utilities (scale in docs/DESIGN_SYSTEM.md §3) ---------- */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+@utility digest {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* Ledger rails: hairline guides at container edges (desktop only). */
+@utility rails {
+  position: relative;
+  @media (min-width: 1024px) {
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+      pointer-events: none;
+    }
+    &::before { left: max(1rem, calc((100% - 80rem) / 2)); }
+    &::after { right: max(1rem, calc((100% - 80rem) / 2)); }
+  }
+}
+
+/* Subtle ledger-line texture. */
+@utility ledger {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--surface-muted) 0%, var(--surface-sunken) 50%, var(--surface-muted) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- React Flow policy graph ---------- */
+.react-flow .vd-node {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-raised);
+  color: var(--fg);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  width: 158px;
+  padding: 6px 8px;
+  box-shadow: var(--shadow-xs);
+}
+.react-flow .vd-node.vd-gate {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  width: 84px;
+}
+.react-flow .vd-node.vd-on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.react-flow .vd-node.vd-selected {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.react-flow .vd-out-pass,
+.react-flow .vd-out-fail {
+  width: 90px;
+  font-weight: 700;
+  color: var(--surface);
+  border: none;
+}
+.react-flow .vd-out-pass { background: var(--state-verified); }
+.react-flow .vd-out-fail { background: var(--state-invalid); }
+.react-flow .vd-edge-on path {
+  stroke: var(--brand);
+  stroke-width: 2.5;
+}
+/* Keep React Flow's attribution (MIT courtesy), with a ≥ 24 px target (WCAG 2.2 SC 2.5.8). */
+.react-flow__attribution a {
+  display: inline-block;
+  padding: 6px 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

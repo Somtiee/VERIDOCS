@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <title>VERIDOCS</title>
+  <rect width="40" height="40" rx="9" fill="#10263A"/>
+  <path d="M12 7h11.5L30 13.5V31a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="#F6F4EE"/>
+  <path d="M23.5 7v5a1.5 1.5 0 0 0 1.5 1.5h5z" fill="#DCD6C8"/>
+  <path d="M14.5 21.5l4 4 7.5-8" fill="none" stroke="#087F73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="30" r="5" fill="#B89A5E" stroke="#10263A" stroke-width="2"/>
+</svg>

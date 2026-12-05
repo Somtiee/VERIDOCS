@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" width="200" height="40" role="img" aria-labelledby="t">
+  <title id="t">VERIDOCS</title>
+  <path d="M10 4h14.5L33 12.5V34a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#ECE8DE"/>
+  <path d="M24.5 4v6.5A2 2 0 0 0 26.5 12.5H33z" fill="#B8B2A4"/>
+  <path d="M13 21l5 5 9-10" fill="none" stroke="#087F73" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="32" r="5.5" fill="#D2B77D" stroke="#121820" stroke-width="2"/>
+  <text x="46" y="28" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" letter-spacing="2.5" fill="#ECE8DE">VERIDOCS</text>
+</svg>
