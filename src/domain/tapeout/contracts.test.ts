@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { beat, load, pack, unpack } from "@/domain/circuit/tap02";
 import { compilePolicy } from "@/domain/policy/engine";
 import { POLICY_TEMPLATES } from "@/domain/policy/templates";
-import { circuitIdFromLogs, CPU_CREATED_TOPIC, outcomeFromOutputs, processorAbi, processorFromLogs, TAPEOUT_FACTORY, TRANSFER_TOPIC } from "./contracts";
+import { circuitIdFromLogs, CPU_CREATED_TOPIC, outcomeFromOutputs, processorAbi, processorFromLogs, TAPEOUT_FACTORY, TRANSFER_TOPIC, transistorMintValue } from "./contracts";
 
 const pad = (a: string) => `0x${a.replace(/^0x/, "").toLowerCase().padStart(64, "0")}` as Hex;
 
@@ -41,6 +41,13 @@ describe("TapeOut contract interface", () => {
       expect(loaded.nState).toBe(0);
       expect(loaded.nGates).toBe(c.gateCount);
     }
+  });
+
+  it("prices a transistor mint as price × amount plus the flat fee measured on chain", () => {
+    // Minimum accepted values found by eth_call bisection on X Layer (2026-12-05).
+    expect(transistorMintValue(BigInt(0), BigInt(131))).toBe(BigInt("660000000000000"));
+    expect(transistorMintValue(BigInt("1000000000000"), BigInt(1))).toBe(BigInt("661000000000000"));
+    expect(transistorMintValue(BigInt("1000000000000"), BigInt(131))).toBe(BigInt("791000000000000"));
   });
 
   it("maps the PASS/FAIL output rails to the policy outcome", () => {

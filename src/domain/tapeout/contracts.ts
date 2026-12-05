@@ -40,6 +40,20 @@ export const TRANSFER_TOPIC: Hex = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163
 /** Transistors are ERC-1155 id 0 of the processor's transistor contract. */
 export const TRANSISTOR_ID = BigInt(0);
 
+/**
+ * Flat fee every transistor `mint` call pays on top of `mintPrice × amount`, in wei (0.00066 OKB).
+ * Not exposed by a getter we could identify; measured on chain 2026-12-05 by eth_call bisection on
+ * two processors (price 0 and price 1e12 wei): the minimum accepted value was exactly
+ * `price × amount + 660000000000000` for amounts 1, 2, 10 and 131 (anything less reverts
+ * "insufficient"). The app simulates every mint first, so a changed fee fails safely before signing.
+ */
+export const TRANSISTOR_MINT_FEE = BigInt("660000000000000");
+
+/** Exact OKB value a `mint(0, amount)` call must send. */
+export function transistorMintValue(mintPrice: bigint, amount: bigint): bigint {
+  return mintPrice * amount + TRANSISTOR_MINT_FEE;
+}
+
 export const factoryAbi = parseAbi([
   "function cpuCount() view returns (uint256)",
   "function cpuAt(uint256 i) view returns (address)",

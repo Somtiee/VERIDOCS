@@ -83,8 +83,8 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <ThemeSelect />
           <span className="hidden sm:inline-flex">
-            <ButtonLink href="/demo" size="sm" className="h-11">
-              Explore demo
+            <ButtonLink href="/app" size="sm" className="h-11">
+              <Icon.Wallet className="size-4" /> Connect wallet
             </ButtonLink>
           </span>
           <button
@@ -105,8 +105,8 @@ export function SiteHeader() {
             <ButtonLink href="/verify" variant="secondary" onClick={() => setOpen(false)}>
               Verify
             </ButtonLink>
-            <ButtonLink href="/demo" onClick={() => setOpen(false)}>
-              Explore demo
+            <ButtonLink href="/app" onClick={() => setOpen(false)}>
+              <Icon.Wallet className="size-4" /> Connect wallet
             </ButtonLink>
           </div>
         }

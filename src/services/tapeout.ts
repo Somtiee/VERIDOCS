@@ -15,7 +15,7 @@
 import { createPublicClient, createWalletClient, custom, fallback, http, bytesToHex, hexToBytes, type Address, type EIP1193Provider, type Hex, type PublicClient } from "viem";
 import { xLayer } from "viem/chains";
 import { load, unpack } from "@/domain/circuit/tap02";
-import { BEM_TOKEN, circuitIdFromLogs, erc20Abi, factoryAbi, FACTORY_CPU_FEE_SELECTOR, outcomeFromOutputs, processorAbi, processorFromLogs, TAPEOUT_FACTORY, TRANSISTOR_ID, transistorAbi, XLAYER_CHAIN_ID, XLAYER_RPC_URLS } from "@/domain/tapeout/contracts";
+import { BEM_TOKEN, circuitIdFromLogs, erc20Abi, factoryAbi, FACTORY_CPU_FEE_SELECTOR, outcomeFromOutputs, processorAbi, processorFromLogs, TAPEOUT_FACTORY, TRANSISTOR_ID, transistorAbi, XLAYER_CHAIN_ID, XLAYER_RPC_URLS, transistorMintValue } from "@/domain/tapeout/contracts";
 import type { PolicyOutcome } from "@/domain/policy/logic";
 
 /** Upper bound on circuits scanned when looking for an already taped-out netlist. */
@@ -153,11 +153,11 @@ async function ensureChain(w: WalletSession) {
   if (id !== XLAYER_CHAIN_ID) throw new Error("Switch your wallet to X Layer (chain 196) first.");
 }
 
-/** Buy `amount` transistors at the processor's mintPrice (paid in OKB to the transistor contract). */
+/** Buy `amount` transistors: mintPrice × amount plus the flat mint fee, paid in OKB to the transistor contract. */
 export async function mintTransistors(w: WalletSession, p: ProcessorInfo, amount: bigint) {
   await ensureChain(w);
   const c = xlayerClient();
-  const value = p.mintPrice * amount;
+  const value = transistorMintValue(p.mintPrice, amount);
   const { request } = await c.simulateContract({ account: w.account, address: p.transistors, abi: transistorAbi, functionName: "mint", args: [TRANSISTOR_ID, amount], value });
   const hash = await walletClient(w).writeContract(request);
   const receipt = await c.waitForTransactionReceipt({ hash });

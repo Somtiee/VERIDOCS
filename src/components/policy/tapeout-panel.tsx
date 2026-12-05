@@ -5,7 +5,7 @@ import { formatEther, formatUnits, hexToBytes, parseEther } from "viem";
 import { readProcessorChoice, serverProcessor, setProcessorChoice, subscribeProcessor } from "@/client/wallet";
 import type { PolicyCircuit } from "@/domain/policy/compiler";
 import type { PolicyOutcome } from "@/domain/policy/logic";
-import { BEM_DECIMALS, explorerAddress, isAddressLike, XLAYER_EXPLORER } from "@/domain/tapeout/contracts";
+import { BEM_DECIMALS, explorerAddress, isAddressLike, TRANSISTOR_MINT_FEE, transistorMintValue, XLAYER_EXPLORER } from "@/domain/tapeout/contracts";
 import { approveCreationFee, bemStatus, chainErrorMessage, type ChainEvaluation, createProcessor, evaluateOnChain, findTapedOut, mintTransistors, type OnChainCircuit, type ProcessorInfo, readCircuit, readProcessor, tapeoutNetlist, transistorBalance, verifyStoredNetlist } from "@/services/tapeout";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -198,7 +198,7 @@ export function TapeoutPanel({ circuit, inputsPacked, localOutcome, fromCredenti
             <div>
               <dt className="label-caps">Costs on this processor</dt>
               <dd className="mt-0.5">
-                Tapeout {okb(info.tapeoutFee)} · transistor {info.mintPrice === BigInt(0) ? "free" : okb(info.mintPrice)} each · plus gas
+                Tapeout {okb(info.tapeoutFee)} · transistors {info.mintPrice === BigInt(0) ? "free" : `${okb(info.mintPrice)} each`} + {okb(TRANSISTOR_MINT_FEE)} per mint · plus gas
               </dd>
             </div>
             <div>
@@ -253,7 +253,7 @@ export function TapeoutPanel({ circuit, inputsPacked, localOutcome, fromCredenti
                 <div className="mt-3 flex flex-wrap gap-2">
                   {shortfall > BigInt(0) ? (
                     <Button size="sm" variant="secondary" disabled={busy !== null} onClick={() => setPending({ kind: "mint", amount: shortfall })}>
-                      {busy === "mint" ? "Minting…" : `Get ${shortfall} transistors (${info.mintPrice === BigInt(0) ? "free" : okb(info.mintPrice * shortfall)})`}
+                      {busy === "mint" ? "Minting…" : `Get ${shortfall} transistors (${okb(transistorMintValue(info.mintPrice, shortfall))})`}
                     </Button>
                   ) : null}
                   <Button size="sm" disabled={busy !== null || balance === null || shortfall > BigInt(0)} onClick={() => setPending({ kind: "tapeout" })}>
@@ -284,7 +284,7 @@ export function TapeoutPanel({ circuit, inputsPacked, localOutcome, fromCredenti
             <li>
               Calls <span className="digest">mint(0, {pending.amount.toString()})</span> on the processor&apos;s transistor contract <span className="digest">{short(info.transistors)}</span>.
             </li>
-            <li>Pays {info.mintPrice === BigInt(0) ? "nothing" : okb(info.mintPrice * pending.amount)} plus X Layer gas, from your wallet.</li>
+            <li>Pays {okb(transistorMintValue(info.mintPrice, pending.amount))} ({info.mintPrice === BigInt(0) ? "transistors are free; " : ""}includes the flat {okb(TRANSISTOR_MINT_FEE)} mint fee) plus X Layer gas, from your wallet.</li>
             <li>Your wallet shows the exact transaction; nothing is sent until you approve it there.</li>
           </ul>
         ) : info ? (

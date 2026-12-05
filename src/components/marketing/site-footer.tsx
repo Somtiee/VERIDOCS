@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icons";
 
 const COLUMNS = [
   {
@@ -42,7 +43,7 @@ export function SiteFooter() {
           <p className="max-w-xl font-display text-2xl tracking-tight sm:text-3xl">
             Trust the proof, <span className="italic text-brand-text">not just the document.</span>
           </p>
-          <ButtonLink href="/demo" size="lg">Explore the demo</ButtonLink>
+          <ButtonLink href="/app" size="lg"><Icon.Wallet className="size-4" /> Connect wallet &amp; open the app</ButtonLink>
         </div>
         <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-sm">

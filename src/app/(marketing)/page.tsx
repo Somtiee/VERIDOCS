@@ -43,8 +43,16 @@ const FAQ = [
   ["Which parts are simulated?", "Signing, verification, trust decisions, revocation, PrivacyPass, policy circuits and reports all run for real in your browser. Only the clearly labelled “teaching scenarios” assign outcomes to illustrate each state, and all data is synthetic."],
   ["Is my data uploaded anywhere?", "No. Files are hashed locally and discarded. Preferences live in your browser's storage, and you can erase them in Settings."],
   ["Does it use a blockchain?", "Yes, for policy circuits only. Policies compile to TapeOut TAP-02 NAND netlists that you can tape out to a processor on X Layer with your own wallet and evaluate with the on-chain evaluator. Credentials, documents and keys never go on chain; they stay in your browser."],
-  ["Does it cost anything?", "No. There are no tiers, accounts or paid services."],
+  ["Does it cost anything?", "Using VERIDOCS is free: no tiers, accounts or paid services. On-chain actions (taping out a circuit, getting transistors, creating a processor) cost a small amount of OKB or BEM, paid by your own wallet. The app always shows the cost before you sign."],
+  ["Why do I need a wallet?", "The app runs its policy circuits on TapeOut on X Layer, so your wallet identifies you and signs the on-chain actions you approve. Verifying a credential at /verify and reading the docs need no wallet."],
 ];
+
+const START_STEPS = [
+  ["Connect your wallet", "Use OKX Wallet, MetaMask or any browser wallet. VERIDOCS asks it to switch to X Layer (chain 196). Your keys never leave the wallet."],
+  ["Issue and verify credentials", "Create a fictional institution, issue signed credentials and verify them with seven honest states. All of this stays in your browser."],
+  ["Compile a policy", "Pick a policy template (for example, an academic qualification) and open it in the Circuit explorer: it becomes a TapeOut NAND circuit."],
+  ["Tape out and evaluate on X Layer", "Tape the circuit out to a TapeOut processor (your wallet confirms the fee), then evaluate it on chain and compare with the local result."],
+] as const;
 
 export default function Home() {
   return (
@@ -54,7 +62,7 @@ export default function Home() {
         <div aria-hidden="true" className="ledger pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
         <Container className="relative grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pb-24 lg:pt-20">
           <div>
-            <p className="eyebrow">Educational credential infrastructure · local-first</p>
+            <p className="eyebrow">Credential verification · policy circuits on TapeOut · X Layer</p>
             <h1 id="hero-title" className="mt-5 display-xl">
               Credentials with <span className="italic text-brand-text">proof you can check.</span>
             </h1>
@@ -62,23 +70,51 @@ export default function Home() {
               Issue with confidence. Verify with evidence. Share with privacy.
             </p>
             <p className="mt-3 max-w-xl text-sm text-fg-muted">
-              Standard cryptography running in your browser, seven honest verification states, and synthetic data throughout.
+              Issue and verify signed credentials in your browser, then prove your acceptance policies on chain: VERIDOCS compiles them to TapeOut circuits on X Layer that anyone can evaluate. Synthetic data throughout.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/demo" size="lg">
-                Explore the demo <Icon.Arrow className="size-4" />
+              <ButtonLink href="/app" size="lg">
+                <Icon.Wallet className="size-4" /> Connect wallet &amp; open app <Icon.Arrow className="size-4" />
               </ButtonLink>
               <ButtonLink href="#verify-experience" size="lg" variant="secondary">
                 Try a verification
               </ButtonLink>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-fg-muted">
-              <li className="flex items-center gap-1.5"><Icon.Check className="size-4 text-brand-text" /> No sign-up</li>
-              <li className="flex items-center gap-1.5"><Icon.Check className="size-4 text-brand-text" /> Works offline</li>
-              <li className="flex items-center gap-1.5"><Icon.Check className="size-4 text-brand-text" /> Free, synthetic data</li>
+              <li className="flex items-center gap-1.5"><Icon.Check className="size-4 text-brand-text" /> Sign in with your wallet</li>
+              <li className="flex items-center gap-1.5"><Icon.Check className="size-4 text-brand-text" /> Policy circuits on X Layer</li>
+              <li className="flex items-center gap-1.5"><Icon.Check className="size-4 text-brand-text" /> Credentials stay in your browser</li>
             </ul>
+            <p className="mt-4 text-sm text-fg-muted">
+              New here? Take the <Link href="/demo" className="font-medium text-brand-text underline underline-offset-4">5-minute guided tour</Link> first: no wallet needed.
+            </p>
           </div>
           <HeroPreview />
+        </Container>
+      </section>
+
+      {/* GET STARTED */}
+      <section id="get-started" aria-labelledby="start-title" className="rails scroll-mt-16 border-b border-border py-16 sm:py-20">
+        <Container>
+          <p className="eyebrow">Get started</p>
+          <h2 id="start-title" className="mt-3 display-md">Four steps from wallet to on-chain policy.</h2>
+          <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {START_STEPS.map(([title, body], i) => (
+              <li key={title} className="rounded-lg border border-border bg-surface-raised p-5 shadow-sm">
+                <span className="label-caps text-brand-text">Step {i + 1}</span>
+                <h3 className="mt-2 font-medium">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/app" size="lg">
+              <Icon.Wallet className="size-4" /> Connect wallet
+            </ButtonLink>
+            <ButtonLink href="/docs" size="lg" variant="secondary">
+              Read the docs
+            </ButtonLink>
+          </div>
         </Container>
       </section>
 

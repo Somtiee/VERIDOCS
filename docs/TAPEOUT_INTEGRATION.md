@@ -53,14 +53,14 @@ Both are disclosed in the UI before the action.
 | Action | Cost |
 | --- | --- |
 | Tapeout | `TAPEOUT_FEE()` = **0.0013 OKB** per circuit, plus gas (observed 0.000006–0.000015 OKB) |
-| Transistors | The processor's `mintPrice()` × gates. 0 on a processor created with price 0; **0.01 OKB** each on "Xehemoth", for example. VERIDOCS templates need **21–32** each, 131 for all five |
+| Transistors | The processor's `mintPrice()` × gates **plus a flat 0.00066 OKB per `mint` call** (measured by `eth_call` bisection; no getter identified). `mintPrice` is 0 on a processor created with price 0; **0.01 OKB** each on "Xehemoth", for example. VERIDOCS templates need **21–32** each, 131 for all five: mint them in one call |
 | Create a processor | Factory fee **0.1 BEM** (ERC-20, 8 decimals, `0x60e6…3952`), plus gas ≈ 0.000016 OKB. Approval is for the exact fee |
 | Evaluate / read | Free (`eth_call`) |
 
 **Cheapest route to your own branded processor:**
 
 1. Create "VERIDOCS Policy Circuits" with transistor price 0 (0.1 BEM plus gas).
-2. Mint 131 transistors (free plus gas).
+2. Mint 131 transistors in one call (0.00066 OKB mint fee plus gas).
 3. Tape out the five templates (5 × 0.0013 OKB plus gas).
 
 In total that is about 0.1 BEM and about 0.007 OKB.
@@ -75,7 +75,7 @@ In total that is about 0.1 BEM and about 0.007 OKB.
 | `tapeout` transactions on processor `0xdf4c…0bba` (blocks 77,708,358 / 366 / 374) | `value` = 0.0013 OKB. ERC-721 `Transfer` from 0x0 mints circuit ids 1–3 to the caller. The transistor contract burns id 0 by the gate count (38 for circuit 1) |
 | `createCPU` transaction `0x4ae5c9b5…4b6d` (block 77,708,336) | Selector `0x47f9b5fd` = `createCPU(string,string,string,uint256,uint256)`. Arguments: name, symbol, description, cap 630, price 0. A 0.1 BEM transfer and a factory event whose topics hold processor, transistor contract and creator |
 | Simulated `tapeout` from an empty address | Value 0 → revert "tapeout fee". With the fee → revert (no transistors) |
-| Simulated transistor `mint(0,1)` | Processors with price > 0 revert "insufficient" without payment; exhausted processors revert "supply cap" |
+| Simulated transistor `mint(0,n)` | Reverts "insufficient" unless `value ≥ mintPrice × n + 0.00066 OKB` (bisected on two processors, n = 1, 2, 10, 131; also for price 0); exhausted processors revert "supply cap" |
 | **Evaluator cross-check** (`node scripts/xlayer-crosscheck.mjs 6 3 8`, block 77,713,447) | **56/56** `eval` results from the deployed evaluator identical to VERIDOCS `tap02.beat`, on 7 circuits from 3 processors (1 to 2,355 gates, up to 133 inputs) |
 | Recorded fixture (`tests/fixtures/xlayer/recorded-eval.json`, block 77,714,033) | All 16 input rows of "TRACE Growth Processor" #1 reproduced locally (unit test) |
 
