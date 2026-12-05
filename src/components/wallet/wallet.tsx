@@ -74,9 +74,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         }
       }
     })();
+    // A wallet this site connected before gets longer to announce itself and answer eth_accounts:
+    // with several extensions installed, a 0.9 s window showed the gate on every full page load.
     const t = setTimeout(() => {
       if (live) setStatus((s) => (s === "restoring" ? "disconnected" : s));
-    }, 900);
+    }, preferred ? 4000 : 900);
     return () => {
       live = false;
       clearTimeout(t);

@@ -56,7 +56,12 @@ export function TapeoutPanel({ circuit, inputsPacked, localOutcome, fromCredenti
 
   const circuitKey = info ? `${info.address}|${info.block}|${netHex}` : "";
   const [onchainRes, setOnchainRes] = useState<{ key: string; value: OnChainCircuit | null } | null>(null);
-  const onchain: OnChainCircuit | null | undefined = onchainRes?.key === circuitKey ? onchainRes.value : undefined;
+  // A circuit taped out from this panel (already re-read and byte-compared). The rescan can miss it
+  // for a while if the RPC node it reads from has not seen the new block yet.
+  const [taped, setTaped] = useState<{ key: string; value: OnChainCircuit } | null>(null);
+  const tapedHere = taped?.key === `${processor.toLowerCase()}|${netHex}` ? taped.value : null;
+  const scanned: OnChainCircuit | null | undefined = onchainRes?.key === circuitKey ? onchainRes.value : undefined;
+  const onchain: OnChainCircuit | null | undefined = scanned ?? tapedHere ?? scanned;
 
   const balanceKey = info && account ? `${circuitKey}|${account}|${tick}` : "";
   const [balanceRes, setBalanceRes] = useState<{ key: string; value: bigint } | null>(null);
@@ -138,6 +143,7 @@ export function TapeoutPanel({ circuit, inputsPacked, localOutcome, fromCredenti
         const c = await readCircuit(inf.address, r.id);
         const check = await verifyStoredNetlist(c, circuit.netlist);
         toast(`Taped out as circuit #${r.id}. Stored netlist ${check.identical ? "is byte-identical" : "DIFFERS"} (tx ${short(r.hash)}).`, check.identical ? "success" : "error");
+        if (check.identical) setTaped({ key: `${inf.address.toLowerCase()}|${netHex}`, value: c });
       }
       setTick((t) => t + 1);
     } catch (e) {

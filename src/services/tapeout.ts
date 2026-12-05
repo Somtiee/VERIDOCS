@@ -84,12 +84,18 @@ export interface OnChainCircuit {
 export async function findTapedOut(p: ProcessorInfo, netlist: Uint8Array, nIn: number, nOut: number): Promise<OnChainCircuit | null> {
   const c = xlayerClient();
   const want = bytesToHex(netlist).toLowerCase();
-  const last = Number(p.nextId) - 1;
-  const ids = Array.from({ length: Math.max(0, Math.min(MAX_SCAN, last)) }, (_, i) => BigInt(last - i));
+  // Observed on mainnet (2026-12-05): nextId() returns the id of the most recent circuit, not the
+  // next one to be assigned (processor 0x7335…308F: nextId = 21 right after circuit #21 was minted).
+  // Scan from nextId + 1 down so either reading is covered; ids that do not exist revert and are skipped.
+  const top = Number(p.nextId) + 1;
+  const ids = Array.from({ length: Math.max(0, Math.min(MAX_SCAN, top)) }, (_, i) => BigInt(top - i)).filter((id) => id > BigInt(0));
   for (let i = 0; i < ids.length; i += 50) {
     const chunk = ids.slice(i, i + 50);
-    const infos = await Promise.all(chunk.map((id) => c.readContract({ address: p.address, abi: processorAbi, functionName: "circuitInfo", args: [id] })));
-    const candidates = chunk.filter((_, k) => infos[k][0] === nIn && infos[k][1] === nOut && infos[k][2] === 0);
+    const infos = await Promise.all(chunk.map((id) => c.readContract({ address: p.address, abi: processorAbi, functionName: "circuitInfo", args: [id] }).catch(() => null)));
+    const candidates = chunk.filter((_, k) => {
+      const inf = infos[k];
+      return inf !== null && inf[0] === nIn && inf[1] === nOut && inf[2] === 0;
+    });
     const nets = await Promise.all(candidates.map((id) => c.readContract({ address: p.address, abi: processorAbi, functionName: "netlist", args: [id] })));
     const hit = candidates.findIndex((_, k) => nets[k].toLowerCase() === want);
     if (hit >= 0) return readCircuit(p.address, candidates[hit]);
